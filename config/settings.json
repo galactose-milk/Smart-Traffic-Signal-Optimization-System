@@ -1,0 +1,95 @@
+{
+    "system": {
+        "name": "Smart Traffic Signal Optimizer",
+        "version": "1.0.0",
+        "log_level": "INFO",
+        "log_dir": "logs"
+    },
+    "camera": {
+        "device_id": 0,
+        "resolution": [640, 480],
+        "fps": 30,
+        "warmup_frames": 30,
+        "buffer_size": 2
+    },
+    "detection": {
+        "method": "background_subtraction",
+        "bg_subtractor": "MOG2",
+        "history": 500,
+        "var_threshold": 50,
+        "detect_shadows": true,
+        "min_contour_area": 800,
+        "max_contour_area": 50000,
+        "morphology_kernel": [5, 5],
+        "gaussian_blur": [5, 5],
+        "dilation_iterations": 3,
+        "vehicle_aspect_ratio_range": [0.3, 4.0]
+    },
+    "lanes": {
+        "north": {
+            "roi": [0, 0, 320, 240],
+            "direction": "NS",
+            "phase": 0
+        },
+        "south": {
+            "roi": [320, 0, 640, 240],
+            "direction": "NS",
+            "phase": 0
+        },
+        "east": {
+            "roi": [0, 240, 320, 480],
+            "direction": "EW",
+            "phase": 1
+        },
+        "west": {
+            "roi": [320, 240, 640, 480],
+            "direction": "EW",
+            "phase": 1
+        }
+    },
+    "signal": {
+        "min_green_time": 10,
+        "max_green_time": 60,
+        "yellow_time": 3,
+        "all_red_time": 2,
+        "base_green_time": 15,
+        "time_per_vehicle": 2.5,
+        "density_thresholds": {
+            "low": 3,
+            "medium": 8,
+            "high": 15
+        },
+        "emergency_override": true,
+        "pedestrian_phase_time": 15
+    },
+    "gpio": {
+        "enabled": false,
+        "pins": {
+            "north": {"red": 17, "yellow": 27, "green": 22},
+            "south": {"red": 5, "yellow": 6, "green": 13},
+            "east":  {"red": 19, "yellow": 26, "green": 16},
+            "west":  {"red": 20, "yellow": 21, "green": 12}
+        }
+    },
+    "ipc": {
+        "redis_host": "localhost",
+        "redis_port": 6379,
+        "redis_db": 0,
+        "channels": {
+            "frames": "traffic:frames",
+            "detections": "traffic:detections",
+            "density": "traffic:density",
+            "signals": "traffic:signals",
+            "commands": "traffic:commands",
+            "health": "traffic:health"
+        },
+        "frame_ttl": 5,
+        "data_ttl": 30
+    },
+    "dashboard": {
+        "host": "0.0.0.0",
+        "port": 5050,
+        "debug": false,
+        "update_interval_ms": 500
+    }
+}
